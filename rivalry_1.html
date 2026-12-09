@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rivalry Upsets | Alec Zimmerman</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Manrope:wght@700;800&display=swap');
+:root{color-scheme:dark;--bg:#07111f;--panel:#101f32;--line:#1f3249;--text:#edf4fc;--muted:#9eafc3;--riv:#3987e5;--oth:#d95926}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+main{max-width:960px;margin:0 auto;padding:24px 16px 60px}a{color:#84c2ff}
+h1,h2{font-family:Manrope,system-ui,sans-serif;line-height:1.2}h2{font-size:1.1rem;margin:0 0 4px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:16px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}.tiles .panel{margin:0}
+.big{font:800 2rem Manrope,system-ui,sans-serif;display:block}.muted{color:var(--muted);font-size:.9rem;margin:0}
+select{font:inherit;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 6px 0 14px}
+svg{width:100%;height:auto;display:block}svg text{fill:var(--muted);font-size:12px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:6px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+@media(max-width:500px){svg text{font-size:17px}table{font-size:.85rem}}
+</style>
+</head>
+<body>
+<main>
+<a href="index.html">← Back to my site</a>
+<h1>Is a rivalry really “anyone’s game”?</h1>
+<p>College football upsets in rivalry games compared with other games. An <b>upset</b> means the betting underdog won. The <b>point spread</b> is how many points the favorite is expected to win by.</p>
+
+<section class="panel">
+<h2>Model result</h2>
+<span class="big">0.81</span>
+<p>Rivalry <b>odds ratio</b>: the odds of an upset in a rivalry game compared with other games of similar spread. 1.0 means no difference.</p>
+<p class="muted">95% confidence interval (the plausible range): 0.61 to 1.05. p-value: 0.11. The range includes 1.0, so there is no clear evidence that rivalries change the chance of an upset.</p>
+<p class="muted">Model: logistic regression (a model for yes/no outcomes) of upset on spread size and rivalry, using 11,303 games from the 2015–2025 seasons, 327 of them rivalry games. Data: CollegeFootballData, via cfbfastR.</p>
+</section>
+
+<p><label>Rivalry <select id="pick"></select></label></p>
+<div class="tiles">
+<div class="panel"><span class="big" id="r"></span><p class="muted" id="rn"></p></div>
+<div class="panel"><span class="big" id="o"></span><p class="muted" id="on"></p></div>
+</div>
+
+<p class="muted">Why the overall rates can look alike while the odds ratio is below 1: rivalry games more often have small spreads (50% are 7 points or less, compared with 38% of other games), and close games produce more upsets. The model accounts for that.</p>
+
+<section class="panel">
+<h2>Upset rate by point spread</h2>
+<p class="muted">Spread groups are in points.</p>
+<p class="muted"><span class="key" style="background:var(--riv);margin-left:0"></span><span id="legend"></span><span class="key" style="background:var(--oth)"></span>Other games</p>
+<svg id="chart" viewBox="0 0 600 260" role="img" aria-label="Upset rates by point spread"></svg>
+<p class="muted">A single rivalry has only a few games in each group, so its percentages can swing widely. A dash means no games.</p>
+<table id="table"></table>
+</section>
+</main>
+<script>
+// From rivalry_games.csv, 2015-2025. Each pair is [games, upsets] per spread group.
+const groups=['0–3','3.5–7','7.5–14','14.5–21','21.5+'];
+const other=[[1754, 840], [2434, 841], [2741, 636], [1776, 200], [2271, 74]];
+const rivals={"Alabama vs Auburn": [[0, 0], [3, 2], [1, 0], [4, 0], [3, 0]], "Alabama vs Tennessee": [[0, 0], [1, 1], [4, 1], [1, 0], [5, 0]], "Arizona vs Arizona State": [[4, 2], [2, 0], [4, 0], [1, 0], [0, 0]], "Army vs Navy": [[3, 2], [4, 2], [3, 0], [0, 0], [1, 0]], "Auburn vs Georgia": [[4, 1], [1, 0], [4, 1], [2, 0], [1, 0]], "BYU vs Utah": [[2, 0], [4, 2], [1, 0], [0, 0], [0, 0]], "Baylor vs Texas Tech": [[3, 1], [3, 3], [3, 0], [1, 0], [0, 0]], "California vs Stanford": [[4, 1], [3, 1], [3, 0], [1, 0], [0, 0]], "Clemson vs South Carolina": [[2, 2], [0, 0], [4, 1], [1, 0], [3, 0]], "Florida State vs Miami": [[4, 3], [3, 0], [2, 0], [1, 0], [1, 0]], "Florida vs Florida State": [[2, 1], [3, 0], [3, 0], [2, 0], [0, 0]], "Florida vs Georgia": [[2, 1], [4, 0], [3, 0], [1, 0], [1, 0]], "Georgia vs Georgia Tech": [[0, 0], [2, 1], [1, 0], [3, 0], [4, 0]], "Indiana vs Purdue": [[1, 0], [3, 0], [2, 0], [2, 0], [2, 0]], "Iowa vs Iowa State": [[3, 1], [6, 2], [0, 0], [1, 0], [0, 0]], "Kansas vs Kansas State": [[0, 0], [2, 1], [4, 0], [2, 0], [3, 0]], "Kentucky vs Louisville": [[2, 2], [4, 0], [2, 1], [1, 0], [1, 1]], "LSU vs Ole Miss": [[3, 2], [3, 1], [3, 0], [1, 0], [0, 0]], "Michigan vs Michigan State": [[0, 0], [3, 2], [4, 1], [0, 0], [4, 1]], "Michigan vs Ohio State": [[2, 0], [3, 2], [4, 1], [1, 1], [0, 0]], "Minnesota vs Wisconsin": [[6, 2], [1, 1], [3, 1], [1, 0], [0, 0]], "Mississippi State vs Ole Miss": [[4, 3], [0, 0], [6, 2], [0, 0], [1, 0]], "NC State vs North Carolina": [[2, 2], [5, 1], [2, 1], [2, 0], [0, 0]], "Notre Dame vs USC": [[1, 0], [4, 0], [4, 0], [1, 0], [0, 0]], "Oklahoma vs Oklahoma State": [[1, 1], [4, 1], [3, 0], [0, 0], [1, 0]], "Oklahoma vs Texas": [[2, 0], [3, 2], [5, 0], [2, 1], [0, 0]], "Oregon vs Oregon State": [[2, 1], [0, 0], [3, 1], [3, 0], [3, 0]], "Oregon vs Washington": [[3, 1], [3, 1], [3, 2], [2, 0], [0, 0]], "Texas vs Texas A&M": [[1, 1], [1, 0], [0, 0], [0, 0], [0, 0]], "UCLA vs USC": [[3, 1], [4, 1], [2, 0], [1, 0], [1, 0]], "Virginia vs Virginia Tech": [[3, 1], [5, 2], [1, 0], [1, 0], [0, 0]], "Washington vs Washington State": [[3, 1], [3, 1], [2, 0], [2, 0], [0, 0]]};
+const all=groups.map((_,i)=>Object.values(rivals).reduce((s,v)=>[s[0]+v[i][0],s[1]+v[i][1]],[0,0]));
+const pick=document.getElementById('pick'),$=id=>document.getElementById(id);
+['All rivalries',...Object.keys(rivals)].forEach(n=>pick.add(new Option(n)));
+const rate=([n,u])=>n?100*u/n:0,pct=d=>d[0]?rate(d).toFixed(0)+'%':'–';
+const total=a=>a.reduce((s,v)=>[s[0]+v[0],s[1]+v[1]],[0,0]);
+function draw(){
+ const name=pick.value,d=rivals[name]||all,t=total(d),t2=total(other);
+ $('r').textContent=pct(t);$('rn').textContent=`${name}: ${t[1]} upset${t[1]===1?'':'s'} in ${t[0]} games`;
+ $('o').textContent=pct(t2);$('on').textContent=`Other games: ${t2[1]} upsets in ${t2[0]} games`;
+ $('legend').textContent=name;
+ let s='';
+ for(let p=0;p<=100;p+=25){const y=230-p*2;s+=`<line x1="40" x2="600" y1="${y}" y2="${y}" stroke="#1f3249"/><text x="32" y="${y+4}" text-anchor="end">${p}%</text>`}
+ groups.forEach((g,i)=>{const x=55+i*110;
+  [[d[i],'var(--riv)',name],[other[i],'var(--oth)','Other games']].forEach(([v,c,l],j)=>{
+   const h=rate(v)*2,bx=x+j*34;
+   s+=`<rect x="${bx}" y="${230-h}" width="32" height="${h}" rx="3" fill="${c}"><title>${l}, spread ${g}: ${pct(v)} (${v[1]} of ${v[0]})</title></rect><text x="${bx+16}" y="${224-h}" text-anchor="middle">${pct(v)}</text>`});
+  s+=`<text x="${x+33}" y="250" text-anchor="middle">${g}</text>`});
+ $('chart').innerHTML=s;
+ $('table').innerHTML='<tr><th>Spread</th><th>Rivalry games</th><th>Rivalry upset rate</th><th>Other upset rate</th></tr>'+groups.map((g,i)=>`<tr><td>${g}</td><td>${d[i][0]}</td><td>${pct(d[i])}</td><td>${pct(other[i])}</td></tr>`).join('');
+}
+pick.onchange=draw;draw();
+</script>
+</body>
+</html>

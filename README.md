@@ -8,11 +8,6 @@ Open `index.html` in a browser, or run `python -m http.server 8000` from this di
 
 ## Personal details to finish
 
-- Replace the portrait illustration in the Home section with a personal photo.
-- Add a short personal biography and hobbies in About Me.
-- Add a GitHub profile link in Contact.
-- Replace the gallery placeholders with photos.
-- Add blog content when ready; the site currently has no published posts.
 - Review the resume details and PDF before any public release.
 
 The site currently uses the email address and LinkedIn profile shown on the provided resume. It does not publish the phone number.
