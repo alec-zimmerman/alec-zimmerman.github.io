@@ -2389,9 +2389,12 @@ hr { border-color: var(--line); opacity: 1; }
   letter-spacing: -.055em;
   color: var(--text);
   margin: 0 0 .5rem;
+  padding-bottom: .12em;
 }
 .quarto-title h1.title::after { content: "."; color: var(--blue); }
 .subtitle, .quarto-title p.subtitle {
+  margin: 1.1rem 0 .4rem !important;
+  line-height: 1.6 !important;
   font: 500 11px/1.6 var(--mono);
   letter-spacing: .16em;
   text-transform: uppercase;
@@ -2417,14 +2420,15 @@ h2 .header-section-number { color: var(--blue); }
 h3 { font-size: 21px; margin-top: 2.2rem; }
 
 /* ---------- inline code ---------- */
-p code, li code, td code {
+p code, li code, td code, code:not(.sourceCode) {
   font: 500 .86em var(--mono);
-  color: var(--blue-bright);
-  background: rgba(24,80,127,.22);
-  border: 1px solid #25405c;
+  color: var(--blue-bright) !important;
+  background-color: #17314f !important;
+  border: 1px solid #2d4f75;
   border-radius: 4px;
   padding: .08em .38em;
 }
+pre code, pre code.sourceCode, .cell-output pre code { background-color: transparent !important; border: 0; padding: 0; }
 
 /* ---------- code blocks ---------- */
 div.sourceCode, pre.sourceCode, pre {

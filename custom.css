@@ -1,0 +1,169 @@
+/* custom.css: styles a Quarto HTML report to match alec-zimmerman.github.io
+   Palette, fonts and spacing are taken from the site's style.css. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+  color-scheme: dark;
+  --bg: #07111f;
+  --bg-soft: #0b1727;
+  --panel: #101f32;
+  --panel-raised: #14263d;
+  --line: #1f3249;
+  --line-bright: #2d4663;
+  --text: #edf4fc;
+  --muted: #9eafc3;
+  --faint: #647a94;
+  --blue: #61aaf9;
+  --blue-bright: #84c2ff;
+  --blue-deep: #1c65aa;
+  --mono: 'DM Mono', ui-monospace, monospace;
+  --sans: 'DM Sans', system-ui, sans-serif;
+  --display: 'Manrope', 'DM Sans', sans-serif;
+}
+
+/* ---------- page ---------- */
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg) !important;
+  color: var(--text);
+  font: 16px/1.7 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+#quarto-content, .page-columns, main.content { background: transparent; }
+.content, main { max-width: 860px; }
+p, li { color: #b3c1d1; font-size: 15.5px; line-height: 1.85; }
+strong, b { color: var(--text); }
+a { color: var(--blue-bright); text-decoration-color: rgba(132,194,255,.4); }
+a:hover { color: var(--text); }
+hr { border-color: var(--line); opacity: 1; }
+
+/* ---------- title block ---------- */
+#title-block-header, .quarto-title-block { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+#title-block-header + * > h2:first-child, section.level2:first-of-type > h2 { border-top: 0; margin-top: 2rem; }
+.quarto-title h1.title, h1.title {
+  font: 700 clamp(40px, 6vw, 64px)/1.05 var(--display);
+  letter-spacing: -.055em;
+  color: var(--text);
+  margin: 0 0 .5rem;
+  padding-bottom: .12em;
+}
+.quarto-title h1.title::after { content: "."; color: var(--blue); }
+.subtitle, .quarto-title p.subtitle {
+  margin: 1.1rem 0 .4rem !important;
+  line-height: 1.6 !important;
+  font: 500 11px/1.6 var(--mono);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #7ea8d2;
+}
+.quarto-title-meta, .quarto-title-meta-heading, .quarto-title-meta-contents p {
+  font: 12px var(--mono);
+  color: var(--faint);
+}
+
+/* ---------- headings ---------- */
+h2, h3, h4 { font-family: var(--display); color: var(--text); letter-spacing: -.04em; }
+h2 {
+  font-weight: 650;
+  font-size: clamp(28px, 3.4vw, 38px);
+  line-height: 1.2;
+  margin-top: 4.2rem;
+  padding-top: 2.4rem;
+  border-top: 1px solid rgba(126,165,205,.12);
+  border-bottom: 0;
+}
+h2 .header-section-number { color: var(--blue); }
+h3 { font-size: 21px; margin-top: 2.2rem; }
+
+/* ---------- inline code ---------- */
+p code, li code, td code, code:not(.sourceCode) {
+  font: 500 .86em var(--mono);
+  color: var(--blue-bright) !important;
+  background-color: #17314f !important;
+  border: 1px solid #2d4f75;
+  border-radius: 4px;
+  padding: .08em .38em;
+}
+pre code, pre code.sourceCode, .cell-output pre code { background-color: transparent !important; border: 0; padding: 0; }
+
+/* ---------- code blocks ---------- */
+div.sourceCode, pre.sourceCode, pre {
+  background: var(--panel) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 10px;
+  color: #cfe0f3;
+}
+div.sourceCode { padding: 2px 0; margin: 1.1rem 0; box-shadow: 0 16px 40px rgba(0,0,0,.18); }
+pre, pre code, code.sourceCode, .cell-output pre, .cell-output code {
+  font: 13px/1.6 var(--mono);
+}
+pre.sourceCode code span { color: #cfe0f3 !important; }
+pre.sourceCode code span.co { color: var(--faint) !important; font-style: italic; }
+pre.sourceCode code span.st,
+pre.sourceCode code span.ss,
+pre.sourceCode code span.sc { color: #9ad7a5 !important; }
+pre.sourceCode code span.fu,
+pre.sourceCode code span.bu { color: var(--blue) !important; }
+pre.sourceCode code span.kw,
+pre.sourceCode code span.cf { color: #c9a3f5 !important; }
+pre.sourceCode code span.dv,
+pre.sourceCode code span.fl,
+pre.sourceCode code span.cn { color: #f0b072 !important; }
+pre.sourceCode code span.op { color: #8fa9c3 !important; }
+pre.sourceCode code span.at { color: var(--blue-bright) !important; }
+pre.sourceCode code span.vs, pre.sourceCode code span.sc { color: #9ad7a5 !important; }
+
+/* ---------- code output ---------- */
+.cell-output, .cell-output-stdout, .cell-output-display { margin: .6rem 0 1.4rem; }
+.cell-output pre, .cell-output-stdout pre {
+  background: var(--bg-soft) !important;
+  border: 1px solid var(--line) !important;
+  border-left: 2px solid #2b75ad !important;
+  border-radius: 6px 10px 10px 6px;
+  color: #b8c8da;
+  padding: 14px 16px;
+}
+.cell-output-stdout code { color: #b8c8da; background: transparent; }
+
+/* ---------- plots ---------- */
+.cell-output-display img, figure img, .quarto-figure img, img.figure-img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1rem auto;
+  padding: 10px;
+  background: #ffffff;
+  border: 1px solid rgba(100,155,207,.31);
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.3);
+}
+figcaption, .figure-caption { color: var(--faint); font: 11px var(--mono); letter-spacing: .06em; }
+
+/* ---------- tables ---------- */
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; color: var(--text); }
+.table, table.dataframe { --bs-table-bg: transparent; --bs-table-color: var(--text); color: var(--text); }
+thead th, th {
+  font: 500 10px var(--mono);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #7094b9;
+  border-bottom: 1px solid var(--line-bright) !important;
+  background: transparent;
+}
+td { border-bottom: 1px solid var(--line) !important; color: #c1cfde; font-size: 13.5px; padding: 6px 10px; }
+tbody tr:hover td { background: rgba(24,80,127,.14); }
+
+/* ---------- math ---------- */
+.MathJax, mjx-container { color: var(--text); }
+
+/* ---------- misc ---------- */
+::selection { background: rgba(97,170,249,.35); }
+.callout { background: var(--panel); border-color: var(--line-bright); }
+#quarto-margin-sidebar, #TOC a { color: var(--muted); }
+#TOC a.active, #TOC a:hover { color: var(--blue-bright); }
+footer.footer, .nav-footer { border-top: 1px solid var(--line); color: var(--faint); }
+
+@media (max-width: 600px) {
+  p, li { font-size: 15px; }
+  h2 { margin-top: 3rem; padding-top: 1.8rem; }
+}
