@@ -2591,7 +2591,7 @@ tbody tr:nth-child(-n+3) .bar i{background:var(--blue)}
 <pre><code>[1] 0</code></pre>
 </div>
 </div>
-<p>I cleaned the data by changing length and elevation gain to miles and feet, respectively. I changed <code>route_type</code> and <code>park_name</code> to factors as well as changing <code>has_wildlife</code>, <code>has_waterfall</code>, <code>has_views</code> to factors as <span class="math inline">\(1/0\)</span> values. I also removed some obvious outliers for length and elevation gain.</p>
+<p>I cleaned the data by changing length and elevation gain to miles and feet, respectively. I changed <code>route_type</code> and <code>park_name</code> to factors as well as changing <code>has_wildlife</code>, <code>has_waterfall</code>, <code>has_views</code> to factors as <span class="math inline">\(1/0\)</span> values. I also removed some obvious outliers for length and elevation gain. Trails with an average rating of <span class="math inline">\(0\)</span> were also removed, since all of them had no reviews.</p>
 <p>Included Variables Breakdown:</p>
 <p>I will go through all of the variables of the original data and determine which I will use for the model and which I will exclude.</p>
 <p><code>trail_name</code>: I chose not to include trail name because each observation has a different name, and the name does not affect the average review rating.</p>
@@ -2815,7 +2815,7 @@ Confidence level used: 0.95 </code></pre>
 <h3>Normality: Are the Residuals Bell-Shaped?</h3>
 <p>I plotted the residual values in a histogram to check if they are normally distributed.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Density plot of the residual values</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Histogram of the residual values</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>model_diagnostic_info <span class="ot">&lt;-</span> broom<span class="sc">::</span><span class="fu">augment</span>(model)</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data=</span>model_diagnostic_info, <span class="fu">aes</span>(<span class="at">x=</span>.resid)) <span class="sc">+</span> <span class="fu">geom_histogram</span>(<span class="at">bins=</span><span class="dv">50</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
